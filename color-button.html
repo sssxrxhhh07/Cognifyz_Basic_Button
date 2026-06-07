@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Change Button</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f4f0;
+      font-family: system-ui, sans-serif;
+    }
+
+    .demo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .color-btn {
+      padding: 14px 48px;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      /* Smooth color transition */
+      transition: background 0.35s ease, color 0.35s ease, transform 0.1s ease;
+      background: #378ADD;
+      color: #042C53;
+      outline: none;
+    }
+
+    .color-btn:active {
+      transform: scale(0.96);
+    }
+
+    .color-btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(55, 138, 221, 0.35);
+    }
+
+    .state-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      transition: background 0.35s ease;
+      flex-shrink: 0;
+    }
+
+    .state-label {
+      font-size: 13px;
+      color: #666;
+      font-family: monospace;
+    }
+
+    .click-count {
+      font-size: 12px;
+      color: #999;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo">
+    <button class="color-btn" id="btn">Click me</button>
+    <div class="state-row">
+      <div class="swatch" id="swatch"></div>
+      <span class="state-label" id="label">state: default</span>
+      <span class="click-count" id="count">0 clicks</span>
+    </div>
+  </div>
+
+  <script>
+    // Define the color cycle
+    const colors = [
+      { bg: '#378ADD', text: '#042C53', name: 'blue'   },
+      { bg: '#1D9E75', text: '#04342C', name: 'teal'   },
+      { bg: '#D4537E', text: '#4B1528', name: 'pink'   },
+      { bg: '#EF9F27', text: '#412402', name: 'amber'  },
+      { bg: '#7F77DD', text: '#26215C', name: 'purple' },
+      { bg: '#D85A30', text: '#4A1B0C', name: 'coral'  },
+    ];
+
+    let colorIndex = 0;
+    let clickCount = 0;
+
+    const btn    = document.getElementById('btn');
+    const swatch = document.getElementById('swatch');
+    const label  = document.getElementById('label');
+    const count  = document.getElementById('count');
+
+    // Apply a color object to the button and status row
+    function applyColor(c) {
+      btn.style.background    = c.bg;
+      btn.style.color         = c.text;
+      swatch.style.background = c.bg;
+      label.textContent       = 'state: ' + c.name;
+    }
+
+    // Set initial color
+    applyColor(colors[0]);
+
+    // Advance to the next color on every click
+    btn.addEventListener('click', () => {
+      colorIndex = (colorIndex + 1) % colors.length;
+      clickCount++;
+      applyColor(colors[colorIndex]);
+      count.textContent = clickCount + (clickCount === 1 ? ' click' : ' clicks');
+    });
+  </script>
+
+</body>
+</html>
